@@ -23,9 +23,9 @@ The last line should be `OK`. To run one file:
 uv run python -m unittest tests.test_law
 ```
 
-## What the 25 tests check, and why
+## What the 36 tests check, and why
 
-### Reading the law: `tests/test_law.py` (6 tests)
+### Reading the law: `tests/test_law.py` (7 tests)
 
 If the text is read badly, every answer after it can be wrong.
 
@@ -36,9 +36,22 @@ If the text is read badly, every answer after it can be wrong.
 | Every article has a title and text | The search uses both | Checks each one |
 | July 2026 changes are included | The 2024 text has old dates | Looks for the new dates in Article 113 and for the new Article 4a |
 | Powers of ten are kept | 10^25 could become 1025 when the format is removed | Looks for 10^25 in Article 51 |
+| Every article has the right chapter | A wrong chapter gives a wrong date | Checks known articles in both languages, and that no article is without a chapter |
 | References have the right form | Citations are compared with them | Looks for known examples, such as Annex III, point 4 |
 
-### Search and agent: `tests/test_agent.py` (14 tests)
+### Links to exceptions: `tests/test_links.py` (5 tests)
+
+The first version gave wrong answers because it did not read the exception.
+
+| Test | Why | How |
+|---|---|---|
+| Known exceptions are linked | The links are found by text patterns, which can miss some | Checks 8 rules with a known exception |
+| Other references are ignored | An article can be named without being changed | Checks two examples that must not be linked |
+| Links point to existing text | A wrong number would link to nothing | Checks every link in both languages |
+| Links work in French | They are read from the English text | Reads the exception of Article 99(3) in French |
+| A text is not linked to itself | It would be sent twice | Reads a full article |
+
+### Search and agent: `tests/test_agent.py` (15 tests)
 
 | Test | Why | How |
 |---|---|---|
@@ -47,6 +60,7 @@ If the text is read badly, every answer after it can be wrong.
 | Citations are checked (4 tests) | A model can invent an article or cite it badly | Gives good and bad citations. Bad ones must get one more try, then a warning |
 | Errors are handled (3 tests) | A bad reply from the model stopped the first evaluation run | Sends wrong arguments, a malformed reply and an unknown error |
 | Reading is limited (2 tests) | The free plan has a limit per minute, and a loop could never end | Asks for too many searches, and for the same article twice |
+| Exceptions come with the rule | The model did not look for them by itself | Reads two fines and checks that each exception is shown once |
 | Off-topic questions stop at once | They should not use the free requests | Asks about pizza |
 
 ### Scoring: `tests/test_evals.py` (5 tests)
@@ -59,6 +73,15 @@ A mistake in the scoring would give false results.
 | Good and bad answers get the right score (2 tests) | The score must be able to say yes and no | Scores one good and one bad answer |
 | Articles without numbered paragraphs | Article 113(c) must count as Article 113 | Scores such a citation |
 | Special characters do not matter | Models use special hyphens and spaces | Scores a text that contains them |
+
+### Judge: `tests/test_judge.py` (4 tests)
+
+| Test | Why | How |
+|---|---|---|
+| Every score has a verdict | A gap in the scale would stop the run | Checks the lowest and highest score of each verdict |
+| The judge gets the right text | Without the law, it would judge from memory | Checks that the expected article comes first, then the cited ones |
+| Questions without an article | They have no text to show | Checks that the judge is told so |
+| Agreement with a person | A judge that always says "right" would agree often by chance | Compares it with a perfect judge |
 
 ## How the agent is tested without a model
 
