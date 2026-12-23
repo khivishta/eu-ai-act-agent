@@ -1,10 +1,11 @@
 """Score the agent on the questions in questions.json.
 
-    python -m evals.run            ask the questions that have no saved answer, then score all
-    python -m evals.run --search   score the keyword search alone (no key, no network)
+    python -m evals.run                ask the questions that have no saved answer, then score all
+    python -m evals.run --version v1   score the saved answers of an older version of the agent
+    python -m evals.run --search       score the keyword search alone (no key, no network)
 
 Answers are saved after each question, so a run can stop at the daily limit of the free plan
-and continue later. Delete the results file to start again.
+and continue later. Change VERSION when the agent changes, so that old answers are kept.
 
 Four checks are made by code, so they give the same result every time:
   read    the agent read the right part of the law
@@ -22,11 +23,14 @@ import time
 import unicodedata
 from pathlib import Path
 
-from aiact import agent, law, search
+from aiact import agent, law, links, search
 from aiact.__main__ import load_env
 
 FOLDER = Path(__file__).resolve().parent
 CHECKS = ("read", "cited", "facts", "valid")
+VERSION = "v2"
+# The "new" questions were written after the agent was changed because of the "first" ones.
+SETS = ("first", "new")
 
 
 def load_questions() -> list[dict]:
@@ -91,13 +95,16 @@ def ask_all(questions: list[dict], results: dict, path: Path) -> None:
         print(f"  {question['id']}: {results[question['id']]['seconds']}s", flush=True)
 
 
-def print_scores(questions: list[dict], results: dict) -> None:
+def in_set(questions: list[dict], name: str) -> list[dict]:
+    return [question for question in questions if question.get("set", "first") == name]
+
+
+def print_scores(questions: list[dict], results: dict, name: str) -> None:
     marks = {True: "yes", False: "NO", None: "-"}
     totals = {check: [] for check in CHECKS}
-    print(f"\n{'question':<20}" + "".join(f"{check:>7}" for check in CHECKS))
-    for question in questions:
-        if question["id"] not in results:
-            continue
+    answered = [question for question in questions if question["id"] in results]
+    print(f"\n{name + ' questions':<22}" + "".join(f"{check:>7}" for check in CHECKS))
+    for question in answered:
         result = results[question["id"]]
         scores = score(question, result)
         for check in CHECKS:
@@ -105,39 +112,48 @@ def print_scores(questions: list[dict], results: dict) -> None:
                 totals[check].append(scores[check])
         missing = "; ".join(missing_facts(question, result["answer"]))
         row = "".join(f"{marks[scores[check]]:>7}" for check in CHECKS)
-        print(f"{question['id']:<20}{row}" + (f"   missing: {missing}" if missing else ""))
-    print(f"{'total':<20}" + "".join(f"{sum(v)}/{len(v)}".rjust(7) for v in totals.values()))
-    print(f"\n{len(results)} of {len(questions)} questions answered.")
+        print(f"{question['id']:<22}{row}" + (f"   missing: {missing}" if missing else ""))
+    print(f"{'total':<22}" + "".join(f"{sum(v)}/{len(v)}".rjust(7) for v in totals.values()))
+    print(f"{len(answered)} of {len(questions)} questions answered.")
 
 
 def print_search_scores(questions: list[dict], limit: int = 5) -> None:
-    """Use the question itself as the search query."""
-    found = 0
+    """Use the question itself as the search query, without and with the special rules."""
+    found = found_with_links = 0
     questions = [question for question in questions if question["cite"]]
     for question in questions:
         passages = search.index(question["language"]).search(question["question"], limit)
         expected = law.find_references(question["cite"])[0]
+        special = links.linked_to(passages, question["language"])
         hit = expected in [passage.key for passage in passages]
+        linked = expected in [passage.key for passage in passages + special]
         found += hit
-        print(f"{question['id']:<20} {'yes' if hit else 'NO'}")
+        found_with_links += linked
+        print(f"{question['id']:<22} {'yes' if hit else 'with links' if linked else 'NO'}")
     print(f"Right text in the first {limit} results: {found}/{len(questions)}")
+    print(f"With the special rules linked to them: {found_with_links}/{len(questions)}")
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--search", action="store_true", help="score the keyword search alone")
+    parser.add_argument("--version", default=VERSION, help="score the answers of this version")
     options = parser.parse_args()
     questions = load_questions()
     if options.search:
-        print_search_scores(questions)
+        for name in SETS:
+            print(f"\n{name} questions")
+            print_search_scores(in_set(questions, name))
         return
     load_env()
     model_name = os.environ.get("GROQ_MODEL") or agent.DEFAULT_MODEL
-    path = FOLDER / "results" / f"{model_name.replace('/', '_')}.json"
+    path = FOLDER / "results" / f"{options.version}_{model_name.replace('/', '_')}.json"
     results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    ask_all(questions, results, path)
-    print_scores(questions, results)
+    if options.version == VERSION:  # only the current agent can answer
+        ask_all(questions, results, path)
+    for name in SETS:
+        print_scores(in_set(questions, name), results, name)
 
 
 if __name__ == "__main__":

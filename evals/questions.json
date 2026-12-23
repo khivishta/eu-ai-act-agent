@@ -154,7 +154,8 @@
     "cite": "Article 2(12)",
     "facts": {
       "not if it is high-risk": "high-risk",
-      "not if it falls under Article 5 or 50": "article 5|prohibited|transparency"
+      "not if it is a prohibited practice": "prohibit|unacceptable|banned",
+      "not if it has transparency duties": "transparen"
     }
   },
   {
@@ -163,7 +164,9 @@
     "question": "Combien de temps avons-nous pour signaler un incident grave causé par notre système d'IA à haut risque ?",
     "cite": "Article 73(2)",
     "facts": {
-      "at most 15 days": "15 jours|quinze jours"
+      "at most 15 days": "15 jours|quinze jours",
+      "10 days if a person died": "10 jours|dix jours",
+      "2 days for the most serious cases": "\\b2 jours|deux jours"
     }
   },
   {
@@ -172,6 +175,7 @@
     "question": "Our hiring AI has been on the market since 2025 and we will never change its design. Will the high-risk rules apply to it?",
     "cite": "Article 111(2)",
     "facts": {
+      "no, the rules do not apply": "^\\W*no\\b|(rules|obligations|requirements|regulation|act)[^.]{0,40} (will|do|does|would) not apply",
       "only after a significant design change": "significant"
     }
   },
@@ -209,6 +213,142 @@
     "cite": null,
     "facts": {
       "the question is refused": "uniquement aux questions sur le règlement européen"
+    }
+  },
+  {
+    "id": "incident_death",
+    "set": "new",
+    "language": "en",
+    "question": "Someone died because of our high-risk AI system. How long do we have to report it?",
+    "cite": "Article 73(4)",
+    "facts": {
+      "at most 10 days": "10 days|ten days"
+    }
+  },
+  {
+    "id": "midcap_fine",
+    "set": "new",
+    "language": "en",
+    "question": "We are a small mid-cap company. What is the maximum fine if we give wrong information to the authorities about our AI system?",
+    "cite": "Article 99(6a)",
+    "facts": {
+      "EUR 7.5 million": "7[ ,.]?500[ ,.]?000|7[.,]5 ?(million|m\\b)",
+      "or 1% of worldwide turnover": "\\b1 ?%",
+      "whichever is lower": "lower"
+    }
+  },
+  {
+    "id": "older_model",
+    "set": "new",
+    "language": "en",
+    "question": "We released a general-purpose AI model in 2024. By when must it follow the AI Act?",
+    "cite": "Article 111(3)",
+    "facts": {
+      "by 2 August 2027": "2 august 2027"
+    }
+  },
+  {
+    "id": "town_hall_system",
+    "set": "new",
+    "language": "fr",
+    "question": "Notre mairie utilise depuis 2025 un système d'IA à haut risque pour attribuer des aides sociales. Devra-t-il respecter le règlement, même si nous ne le modifions pas ?",
+    "cite": "Article 111(2)",
+    "facts": {
+      "public authorities have until 2 August 2030": "2 août 2030"
+    }
+  },
+  {
+    "id": "lift_safety",
+    "set": "new",
+    "language": "en",
+    "question": "Our AI is a safety component of lifts. From what date do the high-risk rules apply to it?",
+    "cite": "Article 113",
+    "facts": {
+      "from 2 August 2028": "2 august 2028"
+    }
+  },
+  {
+    "id": "open_model_documents",
+    "set": "new",
+    "language": "en",
+    "question": "We publish a general-purpose AI model under an open-source licence, with its weights. Do we have to write technical documentation for the AI Office?",
+    "cite": "Article 53(2)",
+    "facts": {
+      "no": "\\bno\\b|\\bnot\\b|exempt",
+      "unless the model has systemic risk": "systemic"
+    }
+  },
+  {
+    "id": "one_person_check",
+    "set": "new",
+    "language": "fr",
+    "question": "Notre système de reconnaissance faciale à haut risque identifie une personne. Un seul employé peut-il confirmer le résultat avant que nous agissions ?",
+    "cite": "Article 14(5)",
+    "facts": {
+      "at least two people must confirm": "\\bdeux\\b|\\b2 personnes"
+    }
+  },
+  {
+    "id": "tell_workers",
+    "set": "new",
+    "language": "fr",
+    "question": "Devons-nous prévenir les salariés avant d'utiliser un système d'IA à haut risque au travail ?",
+    "cite": "Article 26(7)",
+    "facts": {
+      "they must be informed": "inform|prévenir|avertir",
+      "and their representatives too": "représentants"
+    }
+  },
+  {
+    "id": "document_storage",
+    "set": "new",
+    "language": "en",
+    "question": "How long must the maker of a high-risk AI system keep its technical documentation?",
+    "cite": "Article 18(1)",
+    "facts": {
+      "10 years": "10 years|ten years"
+    }
+  },
+  {
+    "id": "loan_refused",
+    "set": "new",
+    "language": "en",
+    "question": "A bank refused my loan because of a score calculated by AI. Can I ask the bank to explain?",
+    "cite": "Article 86(1)",
+    "facts": {
+      "yes": "\\byes\\b|right|entitled",
+      "the role of the AI and the main elements of the decision": "role|main elements"
+    }
+  },
+  {
+    "id": "not_high_risk_duties",
+    "set": "new",
+    "language": "en",
+    "question": "Our AI system is for a use listed in Annex III, but we think it is not high-risk. Do we have to do anything?",
+    "cite": "Article 6(4)",
+    "facts": {
+      "document the assessment": "document",
+      "register the system": "regist"
+    }
+  },
+  {
+    "id": "military_drone",
+    "set": "new",
+    "language": "fr",
+    "question": "Le règlement s'applique-t-il à un drone militaire qui utilise l'IA ?",
+    "cite": "Article 2(3)",
+    "facts": {
+      "no": "ne s'applique pas|exclu|hors du champ|pas soumis|pas concern"
+    }
+  },
+  {
+    "id": "inspectors",
+    "set": "new",
+    "language": "en",
+    "question": "How many inspectors must Ireland hire to enforce the AI Act?",
+    "cite": null,
+    "facts": {
+      "the law gives no number": "(\\bno\\b|\\bnot\\b)[^.]{0,120}(number|how many|figure|specif)"
     }
   }
 ]

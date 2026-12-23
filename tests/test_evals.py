@@ -14,6 +14,7 @@ class TestQuestions(unittest.TestCase):
         for question in questions:
             with self.subTest(question=question["id"]):
                 self.assertIn(question["language"], law.LANGUAGES)
+                self.assertIn(question.get("set", "first"), run.SETS)
                 self.assertTrue(question["facts"])
                 for pattern in question["facts"].values():
                     re.compile(pattern)
