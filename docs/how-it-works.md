@@ -1,16 +1,23 @@
 # How the agent works
 
-This guide explains the steps, tools and libraries behind one answer.
+This guide explains the steps, tools and libraries behind one answer. See also
+[how to use the agent](usage.md), [how good the answers are](evaluation.md) and
+[how the code is tested](testing.md).
 
-## Libraries and services
+## Tools and libraries
 
-| Name | Role | Why it was chosen |
-|---|---|---|
-| LangGraph | Runs the agent as steps connected by arrows | The agent needs loops: search again, or correct an answer |
-| Groq | Hosts the language model (`openai/gpt-oss-120b` by default) | Free plan, and the model can call tools |
-| langchain-groq | Connects LangGraph to Groq | Standard connector |
-| BM25 | Ranks passages by keywords, written in plain Python | No database needed, and a baseline for vector search later |
-| uv | Installs Python and the libraries | One command, with exact versions in `uv.lock` |
+| Name | What it is | How it is used here | Why it was chosen |
+|---|---|---|---|
+| LangGraph | A library to build agents as steps connected by arrows | Runs the steps `model`, `tools` and `check`, and keeps what was read (`aiact/agent.py`) | The agent needs loops: search again, or correct an answer |
+| `openai/gpt-oss-120b` | An open language model | Decides what to search for and writes the answer | It can call tools, and it is on Groq's free plan |
+| Groq | A service that runs open models | Receives each request with the key from `.env` | Free plan, fast answers |
+| langchain-groq | A connector | Sends the messages and the list of tools from LangGraph to Groq | Standard connector for LangGraph |
+| BM25 | A formula that ranks text by keywords | Finds the 5 best passages for a query (`aiact/search.py`, plain Python) | No database needed, and a baseline to compare with vector search later |
+| unittest | The test tool that comes with Python | Runs the automatic tests in `tests` | Nothing to install |
+| uv | A tool that installs Python and libraries | Creates the project environment with the exact versions in `uv.lock` | One command, same result on every computer |
+
+The model itself has two tools, `search_law` and `read_section`. They are described in
+[step 2](#step-2-tools).
 
 ## Step 0: prepare the law
 
@@ -30,6 +37,8 @@ It then does one of two things:
 
 - asks for a tool, and the agent goes to step 2
 - writes an answer, and the agent goes to step 3
+
+If the model sends a malformed reply that Groq cannot read, this step is tried up to 3 times.
 
 ## Step 2: `tools`
 
