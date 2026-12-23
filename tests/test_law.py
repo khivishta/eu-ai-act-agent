@@ -65,6 +65,23 @@ class TestLaw(unittest.TestCase):
         sections = {section.section_id: section for section in law.load("en")}
         self.assertIn("10^25", " ".join(passage.text for passage in sections["art_51"].passages))
 
+    def test_chapters(self):
+        expected = {
+            "art_5": ("Chapter II", "Chapitre II"),
+            "art_6": ("Chapter III, Section 1", "Chapitre III, Section 1"),
+            "art_50": ("Chapter IV", "Chapitre IV"),
+            "art_113": ("Chapter XIII", "Chapitre XIII"),
+            "anx_III": ("", ""),
+        }
+        for position, language in enumerate(law.LANGUAGES):
+            for section in law.load(language):
+                chapters = {passage.chapter for passage in section.passages}
+                with self.subTest(language=language, section=section.label):
+                    self.assertEqual(len(chapters), 1)
+                    self.assertEqual(chapters == {""}, section.section_id.startswith("anx_"))
+                    if section.section_id in expected:
+                        self.assertEqual(chapters, {expected[section.section_id][position]})
+
     def test_references(self):
         references = {p.reference for s in law.load("en") for p in s.passages}
         self.assertIn("Article 5(1)", references)

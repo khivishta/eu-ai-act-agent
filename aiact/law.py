@@ -59,6 +59,7 @@ class Passage:
 
     section_id: str  # "art_5" or "anx_III"
     reference: str  # "Article 5(1)"
+    chapter: str  # "Chapter III, Section 1", or empty for an annex
     title: str
     text: str
     amended: bool  # True if Regulation (EU) 2026/1744 changed this text
@@ -178,7 +179,10 @@ class _Reader:
                 marker = self._walk(child, marker, depth)
         return self._add(loose, marker, depth)
 
-def _split(lines: list[_Line], section_id: str, label: str, title: str) -> list[Passage]:
+
+def _split(
+    lines: list[_Line], section_id: str, label: str, chapter: str, title: str
+) -> list[Passage]:
     """Group lines by numbered paragraph, and cut long paragraphs at a line break."""
     passages: list[Passage] = []
     group: list[_Line] = []
@@ -195,7 +199,7 @@ def _split(lines: list[_Line], section_id: str, label: str, title: str) -> list[
             reference = f"{label}, point {number}"
         text = "\n".join(line.text for line in group)
         amended = any(line.amended for line in group)
-        passages.append(Passage(section_id, reference, title, text, amended))
+        passages.append(Passage(section_id, reference, chapter, title, text, amended))
         group.clear()
 
     for line in lines:
@@ -211,7 +215,7 @@ def _headings(node: ET.Element, *names: str) -> list[str]:
     return [_clean(_inline_text(item)) for item in node.iter() if _classes(item) & set(names)]
 
 
-def _read_section(node: ET.Element, reader: _Reader) -> Section:
+def _read_section(node: ET.Element, reader: _Reader, chapter: str) -> Section:
     section_id = node.get("id", "")
     if section_id.startswith("art_"):
         label = _headings(node, "title-article-norm")[0]
@@ -224,7 +228,17 @@ def _read_section(node: ET.Element, reader: _Reader) -> Section:
         first, *rest = _headings(node, "title-annex-1", "title-annex-2")
         label = first.replace("ANNEXE", "Annexe").replace("ANNEX ", "Annex ")
         title = " ".join(rest) or lines[0].text
-    return Section(section_id, label, title, tuple(_split(lines, section_id, label, title)))
+    passages = _split(lines, section_id, label, chapter, title)
+    return Section(section_id, label, title, tuple(passages))
+
+
+def _chapter(node: ET.Element, parent: str) -> str:
+    """Name of a chapter or of a section in it. Article 113 sets dates by chapter and section."""
+    if not re.fullmatch(r"cpt_[IVX]+(\.sct_\d+)?", node.get("id", "")):
+        return parent
+    heading = next(child for child in node if "title-division-1" in _classes(child))
+    word, number = _clean(_inline_text(heading)).split()
+    return f"{parent}, {word.capitalize()} {number}".lstrip(", ")
 
 
 def parse(xhtml: str) -> list[Section]:
@@ -232,17 +246,18 @@ def parse(xhtml: str) -> list[Section]:
     reader = _Reader()
     sections: list[Section] = []
 
-    def visit(node: ET.Element) -> None:
+    def visit(node: ET.Element, chapter: str) -> None:
         for child in node:
             if re.fullmatch(r"art_\d+[a-z]?|anx_[IVX]+", child.get("id", "")):
-                sections.append(_read_section(child, reader))
+                sections.append(_read_section(child, reader, chapter))
             elif "modref" in _classes(child):
                 reader.note_change(child)
             else:
-                visit(child)
+                visit(child, _chapter(child, chapter))
 
-    visit(ET.fromstring(xhtml.lstrip()))
+    visit(ET.fromstring(xhtml.lstrip()), "")
     return sections
+
 
 @lru_cache
 def load(language: str) -> tuple[Section, ...]:

@@ -19,15 +19,16 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import RetryPolicy
 
-from aiact import law, search
+from aiact import law, links, search
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 MAX_TOOL_ROUNDS = 5
 MAX_TRIES = 2
 # Groq's free plan allows 8,000 tokens per minute, and one token is about 4 characters.
 MAX_SECTION_CHARS = 6000
-MAX_READ_CHARS = 16000
+MAX_READ_CHARS = 14000
 
+SPECIAL_RULES = "Special rules that limit or change the text above:"
 OUT_OF_SCOPE = "OUT_OF_SCOPE"
 OUT_OF_SCOPE_MESSAGE = (
     "I can only answer questions about the EU AI Act.\n"
@@ -40,13 +41,20 @@ Today is {today}. The text you can search is the version of 27 July 2026.
 Rules:
 - Search the law before you answer. Never answer from memory: the law changed in July 2026.
 - If one search is not enough, search again with other words, or read a full article.
-- If the question is about what applies now or from when, read Article 113 for the dates.
+- If the question is about what applies now or from when, read Article 113 for the dates. It
+  sets them by chapter and section: use the chapter shown with each text, do not guess it.
+- An AI system can be high-risk in two ways, with different dates: as part of a product under
+  Article 6(1) and Annex I, or for a use listed in Annex III under Article 6(2). Decide which
+  one fits before you give a date.
+- Some results come with special rules that limit or change them. Check each one. If it fits
+  the question, it decides the answer.
 - Put a citation after each claim, in square brackets. Copy the reference that the tools show,
   such as [Article 5(1)] or [Annex III, point 4]. You may add the letter of a point after it,
   as in [Article 5(1)(f)]. Only cite text that you have read with the tools.
 - Check who and what each article covers before you use it. Articles 8 to 27 are only for
   high-risk AI systems: do not apply them to other systems.
-- Say only what the text says. Do not make a duty stronger, and keep its limits and exceptions.
+- Say only what the text says. Do not make a duty stronger. If the text that you use has an
+  exception ("except", "unless", "only if"), say it in the answer.
 - If the law does not answer the question, or facts are missing, say so and cite the closest
   text that you read.
 - If the question has nothing to do with the EU AI Act, reply only with {out_of_scope}.
@@ -159,10 +167,11 @@ def _format(passages: list[law.Passage], known: list[law.Passage]) -> str:
     """Write passages for the model. Text it has already read is not sent twice."""
     if not passages:
         return "Nothing found. Try other words."
-    return "\n\n".join(
-        f"[{p.reference}] {p.title}\n{'(you have already read this)' if p in known else p.text}"
-        for p in passages
-    )
+    texts = []
+    for p in passages:
+        heading = f"[{p.reference}] {p.title}" + (f" ({p.chapter})" if p.chapter else "")
+        texts.append(f"{heading}\n{'(you have already read this)' if p in known else p.text}")
+    return "\n\n".join(texts)
 
 
 def is_malformed_reply(error: Exception) -> bool:
@@ -192,8 +201,12 @@ def build_graph(model):
             else:
                 try:
                     found = TOOLS[call["name"]].invoke(call["args"])
+                    special = links.linked_to(found, call["args"]["language"])
+                    special = [passage for passage in special if passage not in known]
                     content = _format(found, known)
-                    read += [passage for passage in found if passage not in known]
+                    if special:
+                        content += f"\n\n{SPECIAL_RULES}\n\n{_format(special, known)}"
+                    read += [passage for passage in found if passage not in known] + special
                 except ValueError as error:  # wrong arguments: let the model correct them
                     content = f"Wrong arguments: {error}"
             results.append(ToolMessage(content, tool_call_id=call["id"]))

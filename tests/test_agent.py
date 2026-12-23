@@ -157,6 +157,21 @@ class TestAgent(unittest.TestCase):
         answer = agent.ask("What is the best pizza in Dublin?", model)
         self.assertEqual(answer, agent.Answer(agent.OUT_OF_SCOPE_MESSAGE, [], ""))
 
+    def test_special_rules_come_with_the_text_that_they_change(self):
+        model = ScriptedModel(
+            call("read_section", reference="Article 99(3)", language="en"),
+            call("read_section", reference="Article 99(4)", language="en"),
+            AIMessage("The lower amount [Article 99(6)]."),
+        )
+        answer = agent.ask("What is the maximum fine for a start-up?", model)
+        self.assertEqual(answer.problem, "")
+        first, second = (seen[-1].content for seen in model.seen[1:3])
+        self.assertIn("(Chapter XII)", first)
+        self.assertLess(first.index(agent.SPECIAL_RULES), first.index("[Article 99(6)]"))
+        # The second article has the same special rule, and a new one for small mid-caps.
+        self.assertNotIn("[Article 99(6)]", second)
+        self.assertIn("[Article 99(6a)]", second)
+
     def test_the_same_text_is_not_sent_twice(self):
         model = ScriptedModel(
             call("read_section", reference="Article 4", language="en"),
