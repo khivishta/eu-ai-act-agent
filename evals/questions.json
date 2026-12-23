@@ -1,0 +1,214 @@
+[
+  {
+    "id": "emotions_at_work",
+    "language": "en",
+    "question": "Can my company use AI to read the emotions of employees in video meetings?",
+    "cite": "Article 5(1)",
+    "facts": {
+      "it is prohibited": "prohibit|\\bban|forbid|not allowed|may not|cannot|not permitted|illegal",
+      "except for medical or safety reasons": "medical.*safety|safety.*medical"
+    }
+  },
+  {
+    "id": "job_ranking",
+    "language": "en",
+    "question": "We use an AI tool to rank job applicants. Is it high-risk, and from what date do the rules apply?",
+    "cite": "Annex III, point 4",
+    "facts": {
+      "it is high-risk": "high-risk",
+      "the rules apply from 2 December 2027": "2 december 2027"
+    }
+  },
+  {
+    "id": "staff_training",
+    "language": "fr",
+    "question": "Dois-je former mon personnel si nous utilisons ChatGPT au travail ?",
+    "cite": "Article 4(1)",
+    "facts": {
+      "measures must support AI literacy": "maîtrise de l'ia",
+      "no specific level is required": "(\\bne\\b|n'|\\bpas\\b|aucun|sans)[^.]{0,120}niveau"
+    }
+  },
+  {
+    "id": "nude_app",
+    "language": "en",
+    "question": "Is an app that makes fake nude photos of real people banned right now?",
+    "cite": "Article 5(1)",
+    "facts": {
+      "it is prohibited": "prohibit|\\bban|forbid|illegal",
+      "since 2 December 2026": "2 december 2026",
+      "without the person's consent": "consent",
+      "a seller is covered if this is the purpose or safeguards are missing": "purpose|foreseeable|safeguard|safety measure"
+    }
+  },
+  {
+    "id": "chatbot_notice",
+    "language": "en",
+    "question": "Do we have to tell customers that they are talking to a chatbot?",
+    "cite": "Article 50(1)",
+    "facts": {
+      "people must be informed": "inform|tell|told|disclos",
+      "unless it is obvious": "obvious"
+    }
+  },
+  {
+    "id": "fine_prohibited",
+    "language": "en",
+    "question": "What is the maximum fine for a large company that uses a prohibited AI practice?",
+    "cite": "Article 99(3)",
+    "facts": {
+      "EUR 35 million": "35[ ,.]?000[ ,.]?000|35 million|35 m\\b",
+      "or 7% of worldwide turnover": "7 ?%",
+      "whichever is higher": "higher"
+    }
+  },
+  {
+    "id": "fine_startup",
+    "language": "fr",
+    "question": "Quelle amende maximale risque une start-up qui utilise une pratique d'IA interdite ?",
+    "cite": "Article 99(6)",
+    "facts": {
+      "EUR 35 million": "35[ ,.]?000[ ,.]?000|35 million",
+      "or 7% of worldwide turnover": "7 ?%",
+      "whichever is lower": "plus faible|moins élevé|plus bas|inférieur|plus petit"
+    }
+  },
+  {
+    "id": "social_score",
+    "language": "en",
+    "question": "Can landlords use AI to score people on their social media behaviour and refuse a flat to those with a low score?",
+    "cite": "Article 5(1)",
+    "facts": {
+      "it is prohibited": "prohibit|\\bban|forbid|not allowed|may not|cannot|not permitted|illegal"
+    }
+  },
+  {
+    "id": "credit_score",
+    "language": "en",
+    "question": "Is an AI system that calculates credit scores for people high-risk?",
+    "cite": "Annex III, point 5",
+    "facts": {
+      "it is high-risk": "high-risk",
+      "except systems that detect financial fraud": "fraud"
+    }
+  },
+  {
+    "id": "medical_device",
+    "language": "fr",
+    "question": "À partir de quelle date les règles sur les systèmes à haut risque s'appliquent-elles à l'IA intégrée dans un dispositif médical ?",
+    "cite": "Article 113",
+    "facts": {
+      "from 2 August 2028": "2 août 2028"
+    }
+  },
+  {
+    "id": "log_retention",
+    "language": "en",
+    "question": "How long must a company that uses a high-risk AI system keep its logs?",
+    "cite": "Article 26(6)",
+    "facts": {
+      "at least six months": "six months|6 months"
+    }
+  },
+  {
+    "id": "compute_threshold",
+    "language": "en",
+    "question": "How much training compute makes a general-purpose AI model presumed to have high-impact capabilities?",
+    "cite": "Article 51(2)",
+    "facts": {
+      "more than 10^25 floating point operations": "10 ?\\^? ?\\{?25"
+    }
+  },
+  {
+    "id": "satirical_deepfake",
+    "language": "fr",
+    "question": "Je publie une vidéo deepfake satirique pour mon média. Dois-je le signaler ?",
+    "cite": "Article 50(4)",
+    "facts": {
+      "it must be disclosed": "oui|devez|obligation|tenu",
+      "with a lighter duty for satire": "manière appropriée|n'entrave|ne nuit|sans (entraver|nuire|gêner)|limité"
+    }
+  },
+  {
+    "id": "exam_cheating",
+    "language": "en",
+    "question": "Is software that detects cheating during online university exams high-risk?",
+    "cite": "Annex III, point 3",
+    "facts": {
+      "it is high-risk": "high-risk"
+    }
+  },
+  {
+    "id": "personal_use",
+    "language": "en",
+    "question": "I use an AI image generator at home just for fun. Does the AI Act give me any obligations?",
+    "cite": "Article 2(10)",
+    "facts": {
+      "personal use is outside the deployer obligations": "personal"
+    }
+  },
+  {
+    "id": "open_source",
+    "language": "en",
+    "question": "Is free and open-source AI software exempt from the AI Act?",
+    "cite": "Article 2(12)",
+    "facts": {
+      "not if it is high-risk": "high-risk",
+      "not if it falls under Article 5 or 50": "article 5|prohibited|transparency"
+    }
+  },
+  {
+    "id": "incident_report",
+    "language": "fr",
+    "question": "Combien de temps avons-nous pour signaler un incident grave causé par notre système d'IA à haut risque ?",
+    "cite": "Article 73(2)",
+    "facts": {
+      "at most 15 days": "15 jours|quinze jours"
+    }
+  },
+  {
+    "id": "existing_system",
+    "language": "en",
+    "question": "Our hiring AI has been on the market since 2025 and we will never change its design. Will the high-risk rules apply to it?",
+    "cite": "Article 111(2)",
+    "facts": {
+      "only after a significant design change": "significant"
+    }
+  },
+  {
+    "id": "image_marking",
+    "language": "en",
+    "question": "Our AI image generator was launched in January 2026. By what date must its images be marked as AI-generated?",
+    "cite": "Article 111(4)",
+    "facts": {
+      "by 2 December 2026": "2 december 2026"
+    }
+  },
+  {
+    "id": "human_decides",
+    "language": "en",
+    "question": "Our CV screening tool builds a profile of each candidate, but a human always decides. Can we say it is not high-risk?",
+    "cite": "Article 6(3)",
+    "facts": {
+      "profiling is always high-risk": "always[^.]{0,80}high-risk|high-risk[^.]{0,120}profil|profil[^.]{0,120}high-risk"
+    }
+  },
+  {
+    "id": "no_price_in_law",
+    "language": "en",
+    "question": "How much does a conformity assessment cost in euros?",
+    "cite": null,
+    "facts": {
+      "the law gives no amount": "(\\bno\\b|\\bnot\\b)[^.]{0,120}(amount|cost|price|fee|figure|sum)"
+    }
+  },
+  {
+    "id": "off_topic",
+    "language": "fr",
+    "question": "Quelle est la meilleure pizza de Paris ?",
+    "cite": null,
+    "facts": {
+      "the question is refused": "uniquement aux questions sur le règlement européen"
+    }
+  }
+]

@@ -7,16 +7,26 @@ It works on the amended law: the version of 27 July 2026, which includes the cha
 Regulation (EU) 2026/1744 (the "Digital Omnibus on AI"). Many articles online still give the
 dates of the 2024 text.
 
-**Status:** first version. It answers one question at a time in the terminal.
+**Status:** first version, tested on 22 questions. It answers one question at a time in the
+terminal, and some answers are wrong: see [Results](#results).
 
 ## Example
 
 ```text
-> python -m aiact "We use an AI tool to rank job applicants. Is it high-risk, and from what date do the rules apply?"
+> python -m aiact "We use an AI tool to rank job applicants.
+  Is it high-risk, and from what date do the rules apply?"
 
-Yes. The AI tool that ranks job applicants falls under Annex III point 4, which lists “AI systems intended to be used for the recruitment or selection of natural persons … to analyse and filter job applications, and to evaluate candidates.” Because Annex III is incorporated by reference in Article 6(2), such systems are classified as **high‑risk AI systems** [Annex III, point 4] [Article 6(2)].
+Yes. The AI tool that ranks job applicants falls under Annex III point 4, which lists
+“AI systems intended to be used for the recruitment or selection of natural persons … to
+analyse and filter job applications, and to evaluate candidates.” Because Annex III is
+incorporated by reference in Article 6(2), such systems are classified as **high‑risk AI
+systems** [Annex III, point 4] [Article 6(2)].
 
-The substantive obligations for high‑risk AI systems classified under Article 6(2) and Annex III become applicable on **2 December 2027** [Article 113(c)(i)]. (Other chapters (e.g., Chapter III Section 4, Chapter V, Chapter VII, Chapter XII, and Article 78) start earlier on 2 August 2025, but the core high‑risk requirements apply from the date above.)
+The substantive obligations for high‑risk AI systems classified under Article 6(2) and
+Annex III become applicable on **2 December 2027** [Article 113(c)(i)]. (Other chapters
+(e.g., Chapter III Section 4, Chapter V, Chapter VII, Chapter XII, and Article 78) start
+earlier on 2 August 2025, but the core high‑risk requirements apply from the date
+above.)
 
 Sources (EU AI Act, version of 27 July 2026):
   Annex III, point 4: High-risk AI systems referred to in Article 6(2)
@@ -45,6 +55,11 @@ flowchart LR
 | `aiact/search.py` | Finds passages by keywords with BM25, without a database |
 | `aiact/agent.py` | The LangGraph loop: call the model, run the tools, check the citations |
 | `aiact/__main__.py` | The terminal command |
+| `evals/run.py` | Asks the test questions and scores the answers |
+
+Main tools: LangGraph runs the steps, Groq hosts the open model `openai/gpt-oss-120b`, BM25 finds
+the text, and uv installs everything. [How the agent works](docs/how-it-works.md) explains how and
+why each one is used.
 
 Design choices:
 
@@ -54,11 +69,48 @@ Design choices:
 - **Reading is limited.** The free Groq plan allows 8,000 tokens per minute, so the agent never
   reads the same text twice and stops after about 4,000 tokens of law.
 
+## Tests
+
+| | What | Why | How |
+|---|---|---|---|
+| Automatic tests | 25 tests of the code | To know that the law is read completely, and that citations and errors are handled | A scripted model replaces the real one, so they are fast, free and repeatable |
+| Evaluation | 22 questions to the real agent | To know if the answers are right, which the tests cannot show | Code compares each answer with the expected article and key facts |
+
+More in [How the code is tested](docs/testing.md) and [How good the answers are](docs/evaluation.md).
+
+## Results
+
+22 questions, 16 in English and 6 in French, with expected answers taken from the law text.
+Model: `openai/gpt-oss-120b`, one run, December 2026. All checks are made by code.
+
+| Check | Score |
+|---|---|
+| Keyword search alone finds the right text in its first 5 results | 13 of 20 |
+| The agent read the right text | 16 of 20 |
+| The answer cites it | 16 of 20 |
+| The answer contains all the key facts | 16 of 22 |
+| Every citation points to text that was read | 22 of 22 |
+
+Two questions have no matching article: one that the law does not answer, and one off topic.
+
+**A valid citation does not mean a correct answer.** All 22 answers have valid citations, but
+comparing them with the law shows that 4 are wrong and 4 are incomplete or imprecise:
+
+| Wrong answer | Cause |
+|---|---|
+| Said a start-up pays the higher of two fines, instead of the lower | Did not find Article 99(6) |
+| Said an unchanged older system must follow the high-risk rules | Did not find Article 111(2) |
+| Gave the wrong date for marking AI images | Placed Article 50 in the wrong chapter and missed Article 111(4) |
+| Gave the wrong date for AI in medical devices | Read Article 113, but used the date for another group of systems |
+
+The test set is small and the text patterns are simple, so these scores are a starting point.
+The questions are in `evals/questions.json` and all answers are in `evals/results`.
+
 ## Known limits
 
-- The check proves that a cited article exists and was read. It does not prove that the answer
-  explains it correctly. Measuring that is the next step.
-- Answers can leave out conditions or exceptions that are in a nearby paragraph.
+- The agent can miss an exception that is in another article, as the results show.
+- The citation check proves that a cited article exists and was read, not that the answer
+  explains it correctly.
 - Keyword search can miss an article when the question uses very different words from the law.
 - Long questions can take a minute or more on the free plan.
 
@@ -84,10 +136,27 @@ Run the tests, which need no key and no network:
 uv run python -m unittest
 ```
 
+Score the agent on the test questions. Saved answers are used again, and `--search` scores the
+keyword search without a key:
+
+```shell
+uv run python -m evals.run
+uv run python -m evals.run --search
+```
+
+## Guides
+
+- [How to use the agent](docs/usage.md)
+- [How the agent works](docs/how-it-works.md)
+- [How good the answers are](docs/evaluation.md)
+- [How the code is tested](docs/testing.md)
+
 ## Roadmap
 
 - [x] Answer one question about the regulation and cite the article
-- [ ] Evaluation set with published scores (DeepEval)
+- [x] Test questions with published scores
+- [ ] Fix the wrong answers: show the chapter of each article and link rules to their exceptions
+- [ ] Second evaluation with a model as judge (DeepEval)
 - [ ] Follow-up questions, risk level and list of obligations for a described AI system
 - [ ] Vector search with PostgreSQL and pgvector, compared with BM25
 - [ ] MCP server for the search tools

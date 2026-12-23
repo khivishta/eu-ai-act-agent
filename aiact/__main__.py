@@ -28,9 +28,19 @@ def main() -> int:
         print("No Groq key found. Copy .env.example to .env and add your key.")
         return 2
 
-    from aiact.agent import ask  # imported here so that the messages above are instant
+    # Imported here so that the messages above are instant.
+    from groq import APIError, RateLimitError
 
-    answer = ask(question)
+    from aiact.agent import ask
+
+    try:
+        answer = ask(question)
+    except RateLimitError:
+        print("The free Groq limit is reached. Wait a while, then try again.")
+        return 1
+    except APIError as error:
+        print(f"Groq could not answer: {error.message}")
+        return 1
     print(f"\n{answer.text}\n")
     if answer.sources:
         print("Sources (EU AI Act, version of 27 July 2026):")

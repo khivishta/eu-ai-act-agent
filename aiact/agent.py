@@ -8,14 +8,16 @@
 import operator
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Annotated, Literal, TypedDict
 
+from groq import BadRequestError
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from langgraph.types import RetryPolicy
 
 from aiact import law, search
 
@@ -103,6 +105,7 @@ class Answer:
     text: str
     sources: list[law.Passage]  # passages that the answer cites
     problem: str  # empty if every citation was checked
+    read: list[law.Passage] = field(default_factory=list)  # everything the agent read
 
 
 def cited_keys(text: str) -> list[tuple[str, str]]:
@@ -162,6 +165,13 @@ def _format(passages: list[law.Passage], known: list[law.Passage]) -> str:
     )
 
 
+def is_malformed_reply(error: Exception) -> bool:
+    """Open models sometimes write a reply or tool call that Groq cannot read."""
+    if not isinstance(error, BadRequestError) or not isinstance(error.body, dict):
+        return False
+    return error.body.get("error", {}).get("code") in ("output_parse_failed", "tool_use_failed")
+
+
 def build_graph(model):
     """Build the graph. The model must already know the tools (see `create_model`)."""
 
@@ -208,7 +218,8 @@ def build_graph(model):
         return END if isinstance(state["messages"][-1], AIMessage) else "model"
 
     graph = StateGraph(State)
-    graph.add_node("model", call_model)
+    retry = RetryPolicy(max_attempts=3, retry_on=is_malformed_reply)
+    graph.add_node("model", call_model, retry_policy=retry)
     graph.add_node("tools", call_tools)
     graph.add_node("check", check_citations)
     graph.add_edge(START, "model")
@@ -238,4 +249,4 @@ def ask(question: str, model=None) -> Answer:
         for passage in state["passages"]:
             if matches(key, passage):
                 sources.setdefault(passage.reference, passage)
-    return Answer(text, list(sources.values()), state["problem"])
+    return Answer(text, list(sources.values()), state["problem"], state["passages"])

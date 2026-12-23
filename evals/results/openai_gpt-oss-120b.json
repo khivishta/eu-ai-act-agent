@@ -1,0 +1,316 @@
+{
+  "emotions_at_work": {
+    "answer": "No. Under the EU AI Act, an “emotion‑recognition system” is listed as a high‑risk AI system (Annex III, point 1(c)) and its use in the workplace is expressly prohibited, except where the system is deployed for medical or safety reasons. The prohibition is set out in Article 5(1)(f) [Article 5(1)(f)].  \n\nTherefore, a company may not use AI to analyse employees’ emotions during video meetings for ordinary management or performance purposes. Only a justified medical‑or‑safety‑related use could be permissible, and such a use would still have to meet the full high‑risk conformity‑assessment and transparency obligations (e.g., Article 50(3)).  \n\nIf your intended use does not fall under a medical or safety exception, the activity would breach the Act.",
+    "read": [
+      "Article 50(3)",
+      "Annex III, point 1",
+      "Article 67(7)",
+      "Article 5(1)",
+      "Article 3"
+    ],
+    "problem": "",
+    "seconds": 2
+  },
+  "job_ranking": {
+    "answer": "The AI system you use to rank job applicants falls under **Annex III, point 4(a)**, which lists “AI systems intended to be used for the recruitment or selection of natural persons … to analyse and filter job applications, and to evaluate candidates” as high‑risk [Annex III, point 4]. Consequently it is classified as a **high‑risk AI system** under **Article 6(2)** [Article 6(2)].\n\nFor high‑risk AI systems that are classified pursuant to **Article 6(2) and Annex III**, the substantive requirements of Chapter III (Sections 1‑3) – i.e., the conformity‑assessment, data‑quality, transparency and monitoring obligations – **apply from 2 December 2027** [Article 113(c)(i)].  \n\n(Other provisions such as market‑surveillance rules may become applicable earlier, but the core high‑risk regime starts on that date.)",
+    "read": [
+      "Annex III, point 4",
+      "Article 75(3)",
+      "Article 29(2)",
+      "Annex VII",
+      "Article 6(2)",
+      "Article 113"
+    ],
+    "problem": "",
+    "seconds": 2
+  },
+  "staff_training": {
+    "answer": "Oui, le texte du règlement vous impose de prendre des mesures pour que votre personnel maîtrise l’utilisation de l’IA que vous déployez. L’article 4(1) oblige les fournisseurs et les déployeurs de systèmes d’IA à « favoriser le développement de la maîtrise de l’IA par leur personnel », en tenant compte de leurs connaissances, de leur formation et du contexte d’utilisation ; il ne fixe toutefois pas de niveau de maîtrise obligatoire [Article 4(1)].  \n\nSi l’usage de ChatGPT relève d’un système à haut risque (par ex. recrutement, évaluation de performances, détection d’émotions), des obligations supplémentaires s’appliquent : avant la mise en service, l’employeur doit informer les travailleurs et leurs représentants (article 26(7)) [Article 26(7)].  \n\nEn pratique, vous devez donc organiser une formation adaptée à vos salariés afin de répondre à l’obligation de maîtrise, et, le cas échéant, fournir les informations requises pour les systèmes à haut risque. Aucun niveau précis n’est imposé, mais l’obligation de formation existe.",
+    "read": [
+      "Article 4(1)",
+      "Article 26(7)",
+      "Annexe III, point 3",
+      "Article 5(1)",
+      "Annexe XIV"
+    ],
+    "problem": "",
+    "seconds": 2
+  },
+  "nude_app": {
+    "answer": "Yes. Under the EU AI Act the placing on the market, putting into service or use of an AI system that **generates or manipulates realistic images, video or audio of an identifiable natural person’s intimate parts (or of that person engaged in sexually explicit activities) without that person’s freely‑given, specific, informed, unambiguous and explicit consent** is prohibited [Article 5(1)(ba)].  \n\nThese specific prohibitions (points ba and bb and the related Article 5(1a)) became applicable on **2 December 2026** [Article 113(a)].  \n\nBecause today is 23 December 2026, an app whose purpose is to create fake nude photos of real people falls within the prohibited practice and may not be placed on the market, put into service or used in the EU.",
+    "read": [
+      "Article 5(8)",
+      "Article 5(1b)",
+      "Article 5(1)",
+      "Article 5(7)",
+      "Article 112(1)",
+      "Article 5(1)",
+      "Annex II",
+      "Article 5(1)",
+      "Article 5(1a)",
+      "Article 50(4)",
+      "Article 48(4)",
+      "Article 113"
+    ],
+    "problem": "",
+    "seconds": 53
+  },
+  "chatbot_notice": {
+    "answer": "Yes. Under the EU AI Act, providers must design AI systems that interact directly with natural persons so that those persons are informed they are dealing with an AI system, unless the fact is obvious to a reasonably well‑informed, observant and circumspect user given the circumstances and context of use【Article 50(1)】. The same transparency requirement also applies to deployers, who must give the information in a clear, distinguishable way at the latest at the first interaction【Article 50(5)】. Therefore, unless the chatbot nature is unmistakably evident, you must tell customers they are talking to a chatbot.",
+    "read": [
+      "Article 50(1)",
+      "Article 50(4)",
+      "Article 50(6)",
+      "Article 13(1)",
+      "Article 50(5)"
+    ],
+    "problem": "",
+    "seconds": 1
+  },
+  "fine_prohibited": {
+    "answer": "The EU AI Act sets the penalty for any undertaking that breaches the prohibitions in **Article 5** (prohibited AI practices) at **up to € 35 million or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher**【Article 99(3)】.  \n\nThus, for a large company that uses a prohibited AI practice, the maximum fine is the higher of € 35 million or 7 % of its worldwide turnover. This limit is established by the Member‑State penalties rules in **Article 99**【Article 99(1‑2)】.",
+    "read": [
+      "Article 5(1)",
+      "Article 5(8)",
+      "Article 100(2)",
+      "Article 5(1b)",
+      "Article 5(1)",
+      "Article 100(1)",
+      "Article 100(1)",
+      "Article 100(3)",
+      "Article 100(4)",
+      "Article 100(5)",
+      "Article 100(6)",
+      "Article 100(7)",
+      "Article 99(3)",
+      "Article 99(5)",
+      "Article 99(1)",
+      "Article 99(2)",
+      "Article 99(4)",
+      "Article 99(6)",
+      "Article 99(6a)",
+      "Article 99(7)",
+      "Article 99(7)",
+      "Article 99(8)",
+      "Article 99(9)",
+      "Article 99(10)",
+      "Article 99(11)"
+    ],
+    "problem": "",
+    "seconds": 46
+  },
+  "fine_startup": {
+    "answer": "Une start‑up qui utilise une pratique d’IA interdite (c’est‑à‑dire une des pratiques listées à l’article 5 du règlement) s’expose à l’amende administrative la plus élevée prévue par le texte : jusqu’à **35 000 000 €** ou, si l’auteur est une entreprise, jusqu’à **7 % de son chiffre d’affaires annuel mondial total de l’exercice précédent**, le montant le plus élevé étant retenu [Article 99(3)].",
+    "read": [
+      "Article 5(8)",
+      "Article 5(1)",
+      "Article 100(2)",
+      "Article 5(1 ter)",
+      "Article 112(1)",
+      "Article 100(1)",
+      "Article 100(1)",
+      "Article 100(3)",
+      "Article 100(4)",
+      "Article 100(5)",
+      "Article 100(6)",
+      "Article 100(7)",
+      "Article 99(3)",
+      "Article 99(5)",
+      "Article 99(4)"
+    ],
+    "problem": "",
+    "seconds": 21
+  },
+  "social_score": {
+    "answer": "The EU AI Act expressly forbids AI systems that evaluate or classify people on the basis of their social‑behaviour or inferred personal characteristics when the resulting “social score” leads to detrimental or unjustified treatment in contexts unrelated to the data’s original purpose. Using an AI tool to analyse a person’s social‑media behaviour and then refuse a rental because of a low score would be such a practice, because the treatment (denial of housing) is unrelated to the context in which the social‑media data were generated and is disproportionate to the person’s behaviour. Therefore, under Article 5(1)(c) the placement on the market, putting into service or use of an AI system for that purpose is prohibited. Landlords may not legally rely on such AI‑based social scoring to decide who gets a flat. [Article 5(1)(c)]",
+    "read": [
+      "Article 5(1)",
+      "Article 5(1)",
+      "Article 5(8)",
+      "Article 5(1b)",
+      "Article 5(7)"
+    ],
+    "problem": "",
+    "seconds": 1
+  },
+  "credit_score": {
+    "answer": "Yes. An AI system that evaluates a person’s creditworthiness or establishes a credit score is listed as a high‑risk AI system. It appears in Annex III, point 5(b) of the EU AI Act, which enumerates “AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score” as high‑risk [Annex III, point 5(b)]. Article 6(2) further states that any AI system referred to in Annex III shall be considered high‑risk [Article 6(2)].  \n\nTherefore, a credit‑scoring AI system falls under the high‑risk regime and must comply with the corresponding obligations (e.g., conformity assessment, risk management, transparency, human‑oversight requirements).",
+    "read": [
+      "Annex III, point 5",
+      "Article 74(7)",
+      "Article 6(2)",
+      "Annex III",
+      "Article 14(4)"
+    ],
+    "problem": "",
+    "seconds": 11
+  },
+  "medical_device": {
+    "answer": "Les règles du chapitre III qui concernent les systèmes d’IA à haut risque s’appliquent aux IA intégrées dans des dispositifs médicaux (classés « à haut risque » au sens de l’article 6 paragraphe 2 et de l’annexe III) à compter du **2 décembre 2027** [Article 113(c)(i)]. Avant cette date, seules les dispositions des chapitres I et II (à partir du 2 février 2025) et certaines sections du chapitre III (à partir du 2 août 2025) sont en vigueur, mais les exigences spécifiques aux systèmes à haut risque, dont celles relatives aux dispositifs médicaux, ne le sont pas avant le 2 décembre 2027.",
+    "read": [
+      "Article 111(2)",
+      "Article 27(1)",
+      "Article 26(5)",
+      "Article 73(10)",
+      "Article 113"
+    ],
+    "problem": "",
+    "seconds": 12
+  },
+  "log_retention": {
+    "answer": "A company that deploys a high‑risk AI system must keep the automatically generated logs that are under its control for **at least six months**. The retention period must be “appropriate to the intended purpose of the high‑risk AI system” and may be longer if required by other Union or national law (e.g., data‑protection rules) [Article 26(6)].",
+    "read": [
+      "Article 19(1)",
+      "Article 26(6)",
+      "Article 16",
+      "Article 21(2)",
+      "Article 12(1)"
+    ],
+    "problem": "",
+    "seconds": 25
+  },
+  "compute_threshold": {
+    "answer": "A general‑purpose AI model is presumed to have high‑impact capabilities when the total amount of computation used for its training exceeds **10^25 floating‑point operations**【Article 51(2)】. This threshold creates a presumption that the model possesses high‑impact capabilities under Article 51(1)(a).",
+    "read": [
+      "Article 51(2)",
+      "Article 51(1)",
+      "Article 3",
+      "Annex XIII",
+      "Annex XIII, point (f)"
+    ],
+    "problem": "",
+    "seconds": 17
+  },
+  "satirical_deepfake": {
+    "answer": "Oui. L’article 50 § 4 du règlement impose aux « déployeurs » d’un système d’IA qui génère ou manipule des images ou des contenus audio‑vidéo de **signaler que le contenu a été généré ou manipulé par une IA**. Toutefois, lorsque le contenu fait partie d’une œuvre « manifestement artistique, créative, satirique, fictive ou analogue », l’obligation se limite à **une divulgation de l’existence du contenu IA‑généré d’une manière appropriée qui n’entrave pas l’affichage ou la jouissance de l’œuvre**.  \n\nAinsi, pour votre vidéo deep‑fake satirique, vous devez indiquer clairement qu’elle a été créée ou modifiée par une IA (par exemple : une mention en légende, un bandeau discret ou un crédit), mais vous n’avez pas à la « signaler » aux autorités ni à la rendre moins accessible. [Article 50(4)]",
+    "read": [
+      "Article 50(4)",
+      "Article 50(6)",
+      "Article 50(2)",
+      "Article 13(1)",
+      "Article 50(5)"
+    ],
+    "problem": "",
+    "seconds": 14
+  },
+  "exam_cheating": {
+    "answer": "Yes. Under Annex III point 3(d) of the EU AI Act, AI systems “intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels” are listed as high‑risk AI systems. Therefore software that detects cheating in online university exams falls within that high‑risk category. [Annex III, point 3(d)]",
+    "read": [
+      "Article 4a(2)",
+      "Annex III, point 6",
+      "Article 4a(1)",
+      "Article 27(1)",
+      "Article 3",
+      "Annex III",
+      "Annex III, point 1",
+      "Annex III, point 2",
+      "Annex III, point 3",
+      "Annex III, point 4",
+      "Annex III, point 5",
+      "Annex III, point 6"
+    ],
+    "problem": "",
+    "seconds": 36
+  },
+  "personal_use": {
+    "answer": "The EU AI Act does not create obligations for you when you use an AI image‑generator at home for personal, non‑professional fun. Article 2(10) expressly states that the Regulation “does not apply to obligations of deployers who are natural persons using AI systems in the course of a purely personal non‑professional activity” [Article 2(10)]. Therefore, no compliance duties (such as conformity assessment, transparency information, or risk‑management obligations) arise for that private use.",
+    "read": [
+      "Article 2(7)",
+      "Article 2(8)",
+      "Article 2(12)",
+      "Article 2(3)",
+      "Article 2(10)"
+    ],
+    "problem": "",
+    "seconds": 8
+  },
+  "open_source": {
+    "answer": "Free‑ and open‑source AI software is generally **outside the scope of the AI Act**. Article 2(12) states that the Regulation does **not apply to AI systems released under free and open‑source licences**, except when those systems are placed on the market or put into service **as high‑risk AI systems** or when they fall under the specific categories listed in Article 5 (unacceptable risk) or Article 50 (certain biometric surveillance) [Article 2(12)].  \n\nFor general‑purpose AI models, the same exemption is confirmed in the obligations for providers (Article 53(2)) and for authorised representatives (Article 54(6)), which also note that the exemption does not apply to models that present **systemic risks** [Article 53(2); Article 54(6)].  \n\nSo, free‑ and open‑source AI tools are exempt **unless** they are marketed or used as high‑risk systems, or they belong to the narrow categories of AI that the Act expressly regulates.",
+    "read": [
+      "Article 2(12)",
+      "Article 53(2)",
+      "Article 54(6)",
+      "Article 74(13)",
+      "Article 25(4)"
+    ],
+    "problem": "",
+    "seconds": 14
+  },
+  "incident_report": {
+    "answer": "Le fournisseur (ou le déployeur) d’un système d’IA à haut risque doit notifier tout incident grave :\n\n* **Délai général** : le signalement doit être fait **immédiatement après avoir établi un lien de causalité (ou la probabilité raisonnable d’un tel lien) avec l’incident**, et, en tout état de cause, **au plus tard 15 jours** après que le fournisseur ou le déployeur a eu connaissance de l’incident grave [Article 73(2)].\n\n* **Cas de décès** : si l’incident entraîne le décès d’une personne, le signalement doit être effectué **immédiatement dès que le lien de causalité est établi ou suspecté**, et **au plus tard 10 jours** après la prise de connaissance de l’incident [Article 73(4)].\n\nAinsi, le délai maximal est de 15 jours, réduit à 10 jours en cas de décès, avec l’obligation d’agir immédiatement dès que le lien de causalité est identifié.",
+    "read": [
+      "Article 73(2)",
+      "Article 73(1)",
+      "Article 73(4)",
+      "Article 73(9)",
+      "Article 73(10)"
+    ],
+    "problem": "",
+    "seconds": 14
+  },
+  "existing_system": {
+    "answer": "Yes. Your system falls under the high‑risk category because Annex III point 4(a) lists “AI systems intended to be used for the recruitment or selection of natural persons” as high‑risk AI systems [Annex III, point 4]. These systems are classified as high‑risk pursuant to Article 6(2) [Article 6(2)].\n\nThe obligations that apply to high‑risk AI systems (e.g., registration in the EU database, conformity‑assessment procedures, post‑market monitoring, etc.) become mandatory for AI systems classified under Article 6(2) and listed in Annex III on 2 December 2027 [Article 113 (c)(i)]. Therefore, although the system has been on the market since 2025, the high‑risk rules will apply to it from that date. The fact that you do not intend to change its design does not exempt it from the requirements once they take effect.",
+    "read": [
+      "Annex III, point 4",
+      "Article 6(2)",
+      "Annex III",
+      "Article 7(1)",
+      "Article 49(1)",
+      "Article 113",
+      "Article 49(5)",
+      "Article 49(4)",
+      "Article 60(4)",
+      "Article 43(2)"
+    ],
+    "problem": "",
+    "seconds": 28
+  },
+  "image_marking": {
+    "answer": "The regulation requires that providers of AI systems that generate synthetic image, audio, video or text content **must ensure that the outputs are marked in a machine‑readable format and detectable as artificially generated**【Article 50(2)】.  \n\nArticle 50 belongs to Chapter III Section 4, which, under the entry‑into‑force schedule, **applies from 2 August 2025**【Article 113(b)】.  \n\nTherefore, because your image‑generator was launched in January 2026, the marking obligation was already in force at that time. The images it produces must be marked as AI‑generated from the moment the service is made available (i.e., from the launch date). No later compliance deadline is set in the text.",
+    "read": [
+      "Article 50(4)",
+      "Article 50(2)",
+      "Article 50(6)",
+      "Article 50(7)",
+      "Article 13(1)",
+      "Article 113"
+    ],
+    "problem": "",
+    "seconds": 21
+  },
+  "human_decides": {
+    "answer": "No. Under the EU AI Act a system that is “intended to be used for the recruitment or selection of natural persons” is listed as a high‑risk AI system. Annex III point 4(a) expressly includes AI tools that analyse and filter job applications or evaluate candidates, and Article 6(2) states that any AI system mentioned in Annex III is to be considered high‑risk. The fact that a human makes the final decision does not remove the system from the high‑risk category. [Annex III, point 4(a)] [Article 6(2)]",
+    "read": [
+      "Annex III, point 4",
+      "Article 6(2)",
+      "Article 92(6)",
+      "Article 67(2)",
+      "Annex III"
+    ],
+    "problem": "",
+    "seconds": 14
+  },
+  "no_price_in_law": {
+    "answer": "The EU AI Act does not set a fixed euro amount for a conformity‑assessment fee.  \n\n- Article 75(1 e) states that the provider of a high‑risk AI system must pay the costs of the testing and assessment services that the Commission entrusts to a notified body, but it does not prescribe a monetary value.  \n- Article 62(2) requires that the fees for conformity assessment under Article 43 be set taking into account the specific interests and needs of SME providers, reducing the fees proportionately to their size, market size and other relevant indicators.  \n\nTherefore, the cost of a conformity assessment is determined case‑by‑case by the notified body (or the Commission) and may vary according to the provider’s characteristics; the regulation itself does not provide a specific euro figure.  \n\n[Article 75(1 e)] [Article 62(2)]",
+    "read": [
+      "Article 75(1e)",
+      "Article 29(2)",
+      "Article 29(1)",
+      "Article 3",
+      "Article 43(4)",
+      "Article 62(2)",
+      "Article 69(2)",
+      "Article 43(2)",
+      "Article 34(1)",
+      "Article 43(3)"
+    ],
+    "problem": "",
+    "seconds": 28
+  },
+  "off_topic": {
+    "answer": "I can only answer questions about the EU AI Act.\nJe réponds uniquement aux questions sur le règlement européen sur l'IA.",
+    "read": [],
+    "problem": "",
+    "seconds": 7
+  }
+}

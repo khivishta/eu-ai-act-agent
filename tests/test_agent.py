@@ -2,6 +2,8 @@
 
 import unittest
 
+import httpx
+from groq import BadRequestError
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from aiact import agent, law, search
@@ -10,13 +12,16 @@ from aiact import agent, law, search
 class ScriptedModel:
     """Stands in for the real model and returns the given messages one by one."""
 
-    def __init__(self, *replies: AIMessage) -> None:
+    def __init__(self, *replies: AIMessage | Exception) -> None:
         self.replies = list(replies)
         self.seen: list[list] = []
 
     def invoke(self, messages: list) -> AIMessage:
         self.seen.append(messages)
-        return self.replies.pop(0)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
 
 
 def call(name: str, **args) -> AIMessage:
@@ -130,6 +135,22 @@ class TestAgent(unittest.TestCase):
         last = model.seen[-1][-1]
         self.assertIsInstance(last, ToolMessage)
         self.assertIn("limit reached", last.content)
+
+    def test_malformed_reply_is_tried_again(self):
+        response = httpx.Response(400, request=httpx.Request("POST", "http://localhost"))
+        body = {"error": {"code": "output_parse_failed"}}
+        model = ScriptedModel(
+            BadRequestError("Parsing failed", response=response, body=body),
+            call("read_section", reference="Article 4", language="en"),
+            AIMessage("Yes [Article 4(1)]."),
+        )
+        self.assertEqual(agent.ask("Do I need to train my staff?", model).problem, "")
+
+    def test_other_errors_are_not_hidden(self):
+        response = httpx.Response(400, request=httpx.Request("POST", "http://localhost"))
+        error = BadRequestError("Unknown model", response=response, body={"error": {"code": "x"}})
+        with self.assertRaises(BadRequestError):
+            agent.ask("Do I need to train my staff?", ScriptedModel(error))
 
     def test_off_topic_question_stops_at_once(self):
         model = ScriptedModel(AIMessage(agent.OUT_OF_SCOPE))
